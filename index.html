@@ -199,76 +199,89 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 function charSVG(p) {
   const m = muscle(p), lv = level(p);
   const SK = '#F6C9A0', OL = '#3A2A20', SH = '#E9A97C';
-  const sw = 24 + 18 * m, ww = 21 + 3 * m, belly = 13 * (1 - m), at = 8 + 9 * m;
+  const sw = 17 + 25 * m, ww = 15 + 9 * m, belly = 9 * (1 - m), at = 5 + 12 * m;
+  const flex = clamp((m - .05) / .35), fe = flex * flex * (3 - 2 * flex);   // 0=だらん 1=力こぶポーズ
+  const bic = clamp((m - .12) / .45);                                       // 力こぶの出方
+  const hr = 33 - 3 * m, hy = 58 + 2 * m;                                   // 頭は最初ほど大きめ
   const L = [];
+  const lerp = (a, b) => a + (b - a) * fe;
   // 脚
-  const lw = 9 + 5 * m;
+  const lw = 6 + 8 * m;
   for (const s of [-1, 1]) {
-    L.push(`<line x1="${100 + s * 11}" y1="176" x2="${100 + s * 14}" y2="222" stroke="${OL}" stroke-width="${lw + 5}" stroke-linecap="round"/>`);
-    L.push(`<line x1="${100 + s * 11}" y1="176" x2="${100 + s * 14}" y2="222" stroke="${SK}" stroke-width="${lw}" stroke-linecap="round"/>`);
-    L.push(`<ellipse cx="${100 + s * 18}" cy="228" rx="13" ry="7" fill="#4A4A55" stroke="${OL}" stroke-width="2.5"/>`);
+    L.push(`<line x1="${100 + s * 8}" y1="176" x2="${100 + s * (9 + 4 * m)}" y2="222" stroke="${OL}" stroke-width="${lw + 5}" stroke-linecap="round"/>`);
+    L.push(`<line x1="${100 + s * 8}" y1="176" x2="${100 + s * (9 + 4 * m)}" y2="222" stroke="${SK}" stroke-width="${lw}" stroke-linecap="round"/>`);
+    L.push(`<ellipse cx="${100 + s * (13 + 4 * m)}" cy="228" rx="${11 + 2 * m}" ry="6.5" fill="#4A4A55" stroke="${OL}" stroke-width="2.5"/>`);
   }
-  // 腕
+  // 腕（ひょろい時はだらんと下げ、育つほど力こぶポーズへ）
   const arms = [-1, 1].map(s => {
-    const sh = [100 + s * (sw - 5), 110], el = [100 + s * (sw + 25 + 5 * m), 118], fi = [100 + s * (sw + 28 + 6 * m), 82];
+    const sh = [100 + s * (sw - 4), 111];
+    const el = [100 + s * lerp(sw + 5, sw + 25 + 5 * m), lerp(140, 118)];
+    const fi = [100 + s * lerp(sw + 8, sw + 28 + 6 * m), lerp(166, 82)];
     return { s, sh, el, fi };
   });
   const armPath = a => `M${a.sh[0]},${a.sh[1]} L${a.el[0]},${a.el[1]} L${a.fi[0]},${a.fi[1]}`;
   for (const a of arms) L.push(`<path d="${armPath(a)}" fill="none" stroke="${OL}" stroke-width="${at + 5}" stroke-linecap="round" stroke-linejoin="round"/>`);
-  // 力こぶ
-  const bx = r => `<ellipse cx="BX" cy="BY" rx="${(9 + 6 * m).toFixed(1)}" ry="${(at * .5 + 1 + 8 * m).toFixed(1)}" ${r}/>`;
-  const bic = arms.map(a => { const cx = (a.sh[0] + a.el[0]) / 2 + a.s * 2, cy = (a.sh[1] + a.el[1]) / 2 - at * .35 - 3 * m; return [cx.toFixed(1), cy.toFixed(1)]; });
-  bic.forEach(([cx, cy]) => L.push(bx(`fill="${SK}" stroke="${OL}" stroke-width="2.5"`).replace('BX', cx).replace('BY', cy)));
+  const bpos = arms.map(a => [((a.sh[0] + a.el[0]) / 2 + a.s * 2).toFixed(1), ((a.sh[1] + a.el[1]) / 2 - at * .35 - 3 * m).toFixed(1)]);
+  const bel = r => `<ellipse cx="BX" cy="BY" rx="${(4 + 11 * bic).toFixed(1)}" ry="${(at * .3 + 15 * bic * m + 2 * bic).toFixed(1)}" ${r}/>`;
+  if (bic > 0) bpos.forEach(([cx, cy]) => L.push(bel(`fill="${SK}" stroke="${OL}" stroke-width="2.5"`).replace('BX', cx).replace('BY', cy)));
   for (const a of arms) L.push(`<path d="${armPath(a)}" fill="none" stroke="${SK}" stroke-width="${at}" stroke-linecap="round" stroke-linejoin="round"/>`);
-  bic.forEach(([cx, cy]) => L.push(bx(`fill="${SK}"`).replace('BX', cx).replace('BY', cy)));
-  if (m > .3) bic.forEach(([cx, cy], i) => { const s = arms[i].s; L.push(`<path d="M${+cx + s * 4},${+cy + 6} q${s * 4},-3 ${s * 6},-8" fill="none" stroke="${SH}" stroke-width="2" stroke-linecap="round" opacity="${clamp((m - .3) * 3)}"/>`); });
+  if (bic > 0) bpos.forEach(([cx, cy]) => L.push(bel(`fill="${SK}"`).replace('BX', cx).replace('BY', cy)));
+  if (m > .3) bpos.forEach(([cx, cy], i) => { const s = arms[i].s; L.push(`<path d="M${+cx + s * 4},${+cy + 6} q${s * 4},-3 ${s * 6},-8" fill="none" stroke="${SH}" stroke-width="2" stroke-linecap="round" opacity="${clamp((m - .3) * 3)}"/>`); });
   // リストバンド
   if (lv >= 6) for (const a of arms) {
     const t = .62, x = a.el[0] + (a.fi[0] - a.el[0]) * t, y = a.el[1] + (a.fi[1] - a.el[1]) * t;
-    L.push(`<line x1="${x}" y1="${y - 5}" x2="${x + (a.fi[0] - a.el[0]) * .05}" y2="${y + 5}" stroke="#E2477F" stroke-width="${at + 4}" stroke-linecap="butt"/>`);
+    const dx = a.fi[0] - a.el[0], dy = a.fi[1] - a.el[1], d = Math.hypot(dx, dy) || 1;
+    L.push(`<line x1="${x - dx / d * 4}" y1="${y - dy / d * 4}" x2="${x + dx / d * 4}" y2="${y + dy / d * 4}" stroke="#E2477F" stroke-width="${at + 4}"/>`);
   }
-  // 拳
-  for (const a of arms) L.push(`<circle cx="${a.fi[0]}" cy="${a.fi[1]}" r="${(at * .55 + 4).toFixed(1)}" fill="${SK}" stroke="${OL}" stroke-width="2.5"/>`);
+  // 手
+  for (const a of arms) L.push(`<circle cx="${a.fi[0]}" cy="${a.fi[1]}" r="${(at * .55 + 3.5).toFixed(1)}" fill="${SK}" stroke="${OL}" stroke-width="2.5"/>`);
   // 首
-  const nw = 8 + 5 * m;
-  L.push(`<rect x="${100 - nw}" y="78" width="${nw * 2}" height="26" fill="${SK}" stroke="${OL}" stroke-width="2.5"/>`);
-  // 胴
-  L.push(`<path d="M${100 - sw + 8},98 Q${100 - sw},99 ${100 - sw},113 C${100 - sw + 2},135 ${100 - ww - belly},148 ${100 - ww},170 L${100 + ww},170 C${100 + ww + belly},148 ${100 + sw - 2},135 ${100 + sw},113 Q${100 + sw},99 ${100 + sw - 8},98 Z" fill="${SK}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`);
-  // ぽっこり
-  if (belly > 1) L.push(`<ellipse cx="100" cy="152" rx="${(6 + belly).toFixed(1)}" ry="${(4 + belly * .7).toFixed(1)}" fill="${SH}" opacity="${(.45 * (1 - m)).toFixed(2)}"/>`);
+  const nw = 5 + 8 * m;
+  L.push(`<rect x="${100 - nw}" y="80" width="${nw * 2}" height="24" fill="${SK}" stroke="${OL}" stroke-width="2.5"/>`);
+  // 胴（最初はなで肩＆ぽっこり）
+  const sq = 4 + 10 * m;   // 肩の角ばり
+  L.push(`<path d="M${100 - nw - 2},99 Q${100 - sw},${101 + 6 * (1 - m)} ${100 - sw},${101 + sq} C${100 - sw + 2},135 ${100 - ww - belly},148 ${100 - ww},170 L${100 + ww},170 C${100 + ww + belly},148 ${100 + sw - 2},135 ${100 + sw},${101 + sq} Q${100 + sw},${101 + 6 * (1 - m)} ${100 + nw + 2},99 Z" fill="${SK}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`);
+  if (belly > 1) L.push(`<ellipse cx="100" cy="152" rx="${(5 + belly).toFixed(1)}" ry="${(4 + belly * .7).toFixed(1)}" fill="${SH}" opacity="${(.4 * (1 - m)).toFixed(2)}"/>`);
   // 胸
-  const c = clamp((m - .08) / .4);
+  const c = clamp((m - .15) / .4);
   if (c > 0) for (const s of [-1, 1]) L.push(`<path d="M${100 + s * sw * .78},${118 - 2 * m} Q${100 + s * sw * .4},${129 + 5 * m} ${100 + s * 2},${123 + 2 * m}" fill="none" stroke="${SH}" stroke-width="2.5" stroke-linecap="round" opacity="${c.toFixed(2)}"/>`);
   // 腹筋
-  const a6 = clamp((m - .3) / .4);
+  const a6 = clamp((m - .35) / .4);
   if (a6 > 0) {
     L.push(`<line x1="100" y1="${128 + 2 * m}" x2="100" y2="164" stroke="${SH}" stroke-width="2.2" stroke-linecap="round" opacity="${a6.toFixed(2)}"/>`);
     for (const y of [139, 149, 159]) for (const s of [-1, 1])
-      L.push(`<path d="M${100 + s * (8 + 4 * m)},${y - 1} Q${100 + s * 5},${y + 2} ${100 + s * 1.5},${y}" fill="none" stroke="${SH}" stroke-width="2.2" stroke-linecap="round" opacity="${(a6 * (y === 159 ? clamp((m - .5) * 3) : 1)).toFixed(2)}"/>`);
+      L.push(`<path d="M${100 + s * (8 + 4 * m)},${y - 1} Q${100 + s * 5},${y + 2} ${100 + s * 1.5},${y}" fill="none" stroke="${SH}" stroke-width="2.2" stroke-linecap="round" opacity="${(a6 * (y === 159 ? clamp((m - .55) * 3) : 1)).toFixed(2)}"/>`);
   }
   L.push(`<circle cx="100" cy="${a6 > .5 ? 166 : 157}" r="1.6" fill="${OL}"/>`);
   // 短パン
   L.push(`<path d="M${100 - ww - 3},166 L${100 + ww + 3},166 L${100 + ww + 5},190 L103,190 L100,180 L97,190 L${100 - ww - 5},190 Z" fill="#2D5BA8" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`);
-  // ベルト
   if (lv >= 15) {
     L.push(`<rect x="${100 - ww - 6}" y="161" width="${(ww + 6) * 2}" height="11" rx="3" fill="#E0A100" stroke="${OL}" stroke-width="2.2"/>`);
     L.push(`<rect x="86" y="155" width="28" height="22" rx="6" fill="#F6CF3C" stroke="${OL}" stroke-width="2.2"/>`);
     L.push(`<path d="M100,159 l2.5,5 5.5,.6 -4,3.8 1.1,5.4 -5.1,-2.7 -5.1,2.7 1.1,-5.4 -4,-3.8 5.5,-.6Z" fill="#fff" opacity=".9"/>`);
   }
   // 頭
-  L.push(`<circle cx="100" cy="56" r="30" fill="${SK}" stroke="${OL}" stroke-width="2.5"/>`);
-  L.push(`<path d="M70,58 Q67,24 100,24 Q133,24 130,58 Q126,38 108,38 Q100,44 92,38 Q74,38 70,58Z" fill="#4B3426" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`);
+  const T = hy - hr;  // 頭のてっぺん
+  L.push(`<circle cx="100" cy="${hy}" r="${hr}" fill="${SK}" stroke="${OL}" stroke-width="2.5"/>`);
+  L.push(`<path d="M${100 - hr},${hy + 2} Q${100 - hr - 3},${T - 2} 100,${T - 2} Q${100 + hr + 3},${T - 2} ${100 + hr},${hy + 2} Q${100 + hr - 4},${T + 14} ${100 + 8},${T + 14} Q100,${T + 20} ${100 - 8},${T + 14} Q${100 - hr + 4},${T + 14} ${100 - hr},${hy + 2}Z" fill="#4B3426" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`);
+  if (m < .25) L.push(`<path d="M100,${T - 2} q-2,-9 6,-11" fill="none" stroke="${OL}" stroke-width="2.5" stroke-linecap="round" opacity="${(1 - m * 4).toFixed(2)}"/>`); // アホ毛
   if (lv >= 3) {
-    L.push(`<path d="M70.5,47 Q100,38 129.5,47 L130,55 Q100,46 70,55Z" fill="#E23B3B" stroke="${OL}" stroke-width="2"/>`);
-    L.push(`<path d="M128,50 l14,-6 -3,8 6,6 -15,-2Z" fill="#E23B3B" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`);
-    L.push(`<circle cx="100" cy="47" r="4" fill="#fff" stroke="${OL}" stroke-width="1.2"/>`);
+    const by = T + 13;
+    L.push(`<path d="M${100 - hr + 1},${by + 1} Q100,${by - 8} ${100 + hr - 1},${by + 1} L${100 + hr},${by + 9} Q100,${by} ${100 - hr},${by + 9}Z" fill="#E23B3B" stroke="${OL}" stroke-width="2"/>`);
+    L.push(`<path d="M${100 + hr - 2},${by + 4} l14,-6 -3,8 6,6 -15,-2Z" fill="#E23B3B" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`);
+    L.push(`<circle cx="100" cy="${by + 1}" r="4" fill="#fff" stroke="${OL}" stroke-width="1.2"/>`);
   }
-  const br = 2 + 6 * m; // 眉の角度
-  L.push(`<path d="M84,${58 - br * .2} l10,${br * .5}" stroke="${OL}" stroke-width="2.5" stroke-linecap="round"/><path d="M116,${58 - br * .2} l-10,${br * .5}" stroke="${OL}" stroke-width="2.5" stroke-linecap="round"/>`);
-  L.push(`<ellipse cx="89" cy="64" rx="3" ry="3.6" fill="${OL}"/><ellipse cx="111" cy="64" rx="3" ry="3.6" fill="${OL}"/>`);
-  L.push(`<circle cx="82" cy="72" r="4" fill="#F29A9A" opacity=".55"/><circle cx="118" cy="72" r="4" fill="#F29A9A" opacity=".55"/>`);
-  if (m < .45) L.push(`<path d="M93,73 Q100,${77 + 4 * m} 107,73" fill="none" stroke="${OL}" stroke-width="2.5" stroke-linecap="round"/>`);
-  else L.push(`<path d="M92,72 Q100,72 108,72 Q106,81 100,81 Q94,81 92,72Z" fill="#fff" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>`);
+  // 顔：最初はまるい目＆困り眉、育つほどキリッと
+  const ey = hy + 7, k = -4 + 10 * m;   // 眉の傾き（マイナス=困り眉）
+  L.push(`<path d="M${84},${ey - 9} l9,${(k * .5).toFixed(1)}" stroke="${OL}" stroke-width="2.4" stroke-linecap="round"/><path d="M${116},${ey - 9} l-9,${(k * .5).toFixed(1)}" stroke="${OL}" stroke-width="2.4" stroke-linecap="round"/>`);
+  const er = 3 + 1.6 * (1 - m);
+  for (const x of [88, 112]) {
+    L.push(`<ellipse cx="${x}" cy="${ey}" rx="${er.toFixed(1)}" ry="${(er * 1.2).toFixed(1)}" fill="${OL}"/>`);
+    L.push(`<circle cx="${x + 1.3}" cy="${ey - 1.6}" r="${(1.4 * (1 - m * .6)).toFixed(1)}" fill="#fff"/>`);
+  }
+  L.push(`<ellipse cx="80" cy="${ey + 8}" rx="${5 - m}" ry="${3.5 - m * .5}" fill="#F29A9A" opacity=".6"/><ellipse cx="120" cy="${ey + 8}" rx="${5 - m}" ry="${3.5 - m * .5}" fill="#F29A9A" opacity=".6"/>`);
+  if (m < .45) L.push(`<path d="M95,${ey + 9} Q100,${ey + 13 + 3 * m} 105,${ey + 9}" fill="none" stroke="${OL}" stroke-width="2.4" stroke-linecap="round"/>`);
+  else L.push(`<path d="M92,${ey + 8} Q100,${ey + 8} 108,${ey + 8} Q106,${ey + 17} 100,${ey + 17} Q94,${ey + 17} 92,${ey + 8}Z" fill="#fff" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>`);
   return L.join('');
 }
 
