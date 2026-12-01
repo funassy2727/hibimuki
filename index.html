@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>日々向々</title>
+<meta name="description" content="すき間時間に反り腰改善。こなした種目の数だけ分身がムキムキに育つ。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="日々向々">
+<meta name="theme-color" content="#FFF7EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130F" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{
+  --bg:#FFF7EE; --card:#FFFFFF; --ink:#2B2118; --sub:#7A6A5C; --line:#EADCCD; --track:#F1E5D8;
+  --orange:#F07F1E; --blue:#2F7BE0; --pink:#E2477F; --gold:#E0A100;
+  --orange-soft:#FDE8D4; --blue-soft:#DCEAFB; --pink-soft:#FADCE7;
+  --shadow:0 2px 10px rgba(80,50,20,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17130F; --card:#221C17; --ink:#F5ECE3; --sub:#AE9E8F; --line:#3A3029; --track:#342A22;
+    --orange:#FF9A45; --blue:#5C9DF5; --pink:#F2709F; --gold:#F2C230;
+    --orange-soft:#3D2A19; --blue-soft:#1B2B42; --pink-soft:#3E1E2A;
+    --shadow:0 2px 10px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17130F; --card:#221C17; --ink:#F5ECE3; --sub:#AE9E8F; --line:#3A3029; --track:#342A22;
+  --orange:#FF9A45; --blue:#5C9DF5; --pink:#F2709F; --gold:#F2C230;
+  --orange-soft:#3D2A19; --blue-soft:#1B2B42; --pink-soft:#3E1E2A;
+  --shadow:0 2px 10px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  -webkit-user-select:none;user-select:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.screen{display:none;min-height:100%;max-width:480px;margin:0 auto;
+  padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 16px);flex-direction:column}
+.screen.on{display:flex}
+
+/* home */
+.brand{display:flex;align-items:baseline;justify-content:space-between}
+.brand h1{font-size:22px;margin:0;letter-spacing:.06em}
+.brand small{color:var(--sub);font-size:12px}
+.hero{background:var(--card);border-radius:24px;box-shadow:var(--shadow);margin-top:12px;padding:12px 16px 16px;text-align:center}
+.char{width:100%;max-width:300px;aspect-ratio:200/240;margin:0 auto;display:block}
+.char.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.lvrow{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.lv{font-weight:800;font-size:22px}
+.title{background:var(--orange-soft);color:var(--orange);font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px}
+.bar{height:10px;background:var(--track);border-radius:99px;overflow:hidden;margin:10px 4px 4px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:99px;transition:width .4s}
+.barlbl{font-size:12px;color:var(--sub)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:10px 4px;text-align:center}
+.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--sub)}
+.start{margin-top:16px;width:100%;padding:18px;border-radius:20px;background:var(--orange);color:#fff;font-size:20px;font-weight:800;
+  letter-spacing:.1em;box-shadow:0 6px 16px rgba(240,127,30,.35)}
+.start:active{transform:scale(.98)}
+.legend{display:flex;justify-content:center;gap:14px;margin-top:12px;font-size:12px;color:var(--sub)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.note{font-size:11px;color:var(--sub);line-height:1.6;margin-top:auto;padding-top:14px;text-align:center}
+
+/* training */
+.tbar{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--sub)}
+.tbar b{color:var(--ink);font-variant-numeric:tabular-nums}
+.quit{padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);color:var(--ink);font-weight:700;font-size:14px}
+.phase{text-align:center;margin-top:10px;font-weight:800;font-size:14px;letter-spacing:.1em;height:20px}
+.ring{position:relative;width:min(62vw,230px);aspect-ratio:1;margin:6px auto 0}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .num b{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.ring .num span{font-size:13px;color:var(--sub);margin-top:4px}
+.side{display:inline-block;font-weight:800;font-size:14px;padding:3px 12px;border-radius:99px;color:#fff;margin-top:6px}
+.exhead{text-align:center;margin-top:10px}
+.type{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.exname{font-size:26px;font-weight:800;margin:6px 0 0}
+.pose{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-top:10px;padding:6px}
+.pose svg{display:block;width:100%;height:auto;max-height:130px;margin:0 auto}
+.tip{font-size:14px;line-height:1.65;margin:10px 4px 0;color:var(--ink)}
+.ctrls{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;margin-top:auto;padding-top:14px}
+.ctrls button{padding:16px 6px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);font-weight:700;font-size:15px}
+.ctrls .pp{background:var(--ink);color:var(--bg)}
+.paused .ring{opacity:.45}
+
+/* result */
+.res{align-items:center;text-align:center}
+.res h2{margin:18px 0 0;font-size:16px;color:var(--sub);font-weight:700}
+.gain{font-size:64px;font-weight:900;color:var(--orange);line-height:1.1;font-variant-numeric:tabular-nums}
+.gain small{font-size:22px}
+.res .hero{width:100%}
+.lvup{display:none;margin-top:10px;font-weight:900;font-size:24px;color:var(--gold);letter-spacing:.06em;animation:pop .6s ease-out}
+.lvup.on{display:block}
+.unlock{font-size:13px;color:var(--sub);margin-top:2px;min-height:18px}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.grow{animation:grow .7s ease-out}
+@keyframes grow{0%{transform:scale(1)}40%{transform:scale(1.08) translateY(-6px)}100%{transform:scale(1)}}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:auto;padding-top:16px}
+.rbtns button{padding:16px;border-radius:18px;font-weight:800;font-size:17px}
+.rbtns .close{background:var(--card);box-shadow:var(--shadow)}
+.rbtns .cont{background:var(--orange);color:#fff}
+.sum{font-size:13px;color:var(--sub);margin-top:6px}
+</style>
+</head>
+<body>
+
+<!-- ===== HOME ===== -->
+<section class="screen on" id="home">
+  <div class="brand"><h1>日々向々</h1><small>ひびむきむき</small></div>
+  <div class="hero">
+    <svg class="char bob" id="hChar" viewBox="0 0 200 240" aria-label="あなたの分身"></svg>
+    <div class="lvrow"><span class="lv" id="hLv">Lv 1</span><span class="title" id="hTitle"></span></div>
+    <div class="bar"><i id="hBar"></i></div>
+    <div class="barlbl" id="hBarLbl"></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="sToday">0</b><span>今日の種目</span></div>
+    <div class="stat"><b id="sStreak">0</b><span>連続日数</span></div>
+    <div class="stat"><b id="sTotal">0</b><span>累計種目</span></div>
+  </div>
+  <button class="start" id="btnStart">スタート</button>
+  <div class="legend"><span><i style="background:var(--blue)"></i>ストレッチ</span><span><i style="background:var(--orange)"></i>筋トレ</span><span><i style="background:var(--pink)"></i>腹筋</span></div>
+  <p class="note">痛みやしびれが出たらすぐに中止してください。<br>痛みが続く方・妊娠中の方は、医師に相談してから行ってください。</p>
+</section>
+
+<!-- ===== TRAINING ===== -->
+<section class="screen" id="train">
+  <div class="tbar">
+    <div><b id="tCleared">0</b> 種目クリア ・ <b id="tElapsed">0:00</b></div>
+    <button class="quit" id="btnQuit">やめる</button>
+  </div>
+  <div class="phase" id="tPhase"></div>
+  <div class="ring">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--track)" stroke-width="8"/>
+      <circle id="tArc" cx="50" cy="50" r="44" fill="none" stroke="var(--orange)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg>
+    <div class="num"><b id="tNum">5</b><span id="tSide"></span></div>
+  </div>
+  <div class="exhead">
+    <span class="type" id="tType"></span>
+    <div class="exname" id="tName"></div>
+  </div>
+  <div class="pose" id="tPose"></div>
+  <p class="tip" id="tTip"></p>
+  <div class="ctrls">
+    <button id="btnPrev">◀︎ 前へ</button>
+    <button class="pp" id="btnPause">一時停止</button>
+    <button id="btnNext">次へ ▶︎</button>
+  </div>
+</section>
+
+<!-- ===== RESULT ===== -->
+<section class="screen res" id="result">
+  <h2>おつかれさま！</h2>
+  <div class="gain">+<span id="rGain">0</span><small> pt</small></div>
+  <div class="sum" id="rSum"></div>
+  <div class="hero">
+    <svg class="char" id="rChar" viewBox="0 0 200 240"></svg>
+    <div class="lvrow"><span class="lv" id="rLv">Lv 1</span><span class="title" id="rTitle"></span></div>
+    <div class="bar"><i id="rBar"></i></div>
+    <div class="lvup" id="rLvUp">LEVEL UP!</div>
+    <div class="unlock" id="rUnlock"></div>
+  </div>
+  <div class="rbtns">
+    <button class="close" id="btnClose">閉じる</button>
+    <button class="cont" id="btnCont">続ける</button>
+  </div>
+</section>
+
+<script>
+/* ================= データ ================= */
+const KEY = 'hibimuki-v1';
+let data = { pts: 0, days: {} };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s.pts === 'number') data = { pts: s.pts, days: s.days || {} }; } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+const dkey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+function streak() {
+  const d = new Date(); d.setHours(12, 0, 0, 0);
+  if (!data.days[dkey(d)]) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (data.days[dkey(d)] > 0) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+/* ================= 育成 ================= */
+const level = p => 1 + Math.floor(p / 12);
+const muscle = p => 1 - Math.exp(-p / 140);
+const TITLES = [[1, 'ひょろひょろ'], [3, 'ちょっと元気'], [5, '姿勢きれい'], [8, 'ちょいマッチョ'], [11, '腹筋うっすら'], [15, 'ムキムキ'], [20, 'バキバキ'], [30, '伝説のボディ']];
+const titleOf = lv => TITLES.filter(t => lv >= t[0]).pop()[1];
+const GEAR = [[3, 'ハチマキ'], [6, 'リストバンド'], [15, 'チャンピオンベルト']];
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+
+function charSVG(p) {
+  const m = muscle(p), lv = level(p);
+  const SK = '#F6C9A0', OL = '#3A2A20', SH = '#E9A97C';
+  const sw = 24 + 18 * m, ww = 21 + 3 * m, belly = 13 * (1 - m), at = 8 + 9 * m;
+  const L = [];
+  // 脚
+  const lw = 9 + 5 * m;
+  for (const s of [-1, 1]) {
+    L.push(`<line x1="${100 + s * 11}" y1="176" x2="${100 + s * 14}" y2="222" stroke="${OL}" stroke-width="${lw + 5}" stroke-linecap="round"/>`);
+    L.push(`<line x1="${100 + s * 11}" y1="176" x2="${100 + s * 14}" y2="222" stroke="${SK}" stroke-width="${lw}" stroke-linecap="round"/>`);
+    L.push(`<ellipse cx="${100 + s * 18}" cy="228" rx="13" ry="7" fill="#4A4A55" stroke="${OL}" stroke-width="2.5"/>`);
+  }
+  // 腕
+  const arms = [-1, 1].map(s => {
+    const sh = [100 + s * (sw - 5), 110], el = [100 + s * (sw + 25 + 5 * m), 118], fi = [100 + s * (sw + 28 + 6 * m), 82];
+    return { s, sh, el, fi };
+  });
+  const armPath = a => `M${a.sh[0]},${a.sh[1]} L${a.el[0]},${a.el[1]} L${a.fi[0]},${a.fi[1]}`;
+  for (const a of arms) L.push(`<path d="${armPath(a)}" fill="none" stroke="${OL}" stroke-width="${at + 5}" stroke-linecap="round" stroke-linejoin="round"/>`);
+  // 力こぶ
+  const bx = r => `<ellipse cx="BX" cy="BY" rx="${(9 + 6 * m).toFixed(1)}" ry="${(at * .5 + 1 + 8 * m).toFixed(1)}" ${r}/>`;
+  const bic = arms.map(a => { const cx = (a.sh[0] + a.el[0]) / 2 + a.s * 2, cy = (a.sh[1] + a.el[1]) / 2 - at * .35 - 3 * m; return [cx.toFixed(1), cy.toFixed(1)]; });
+  bic.forEach(([cx, cy]) => L.push(bx(`fill="${SK}" stroke="${OL}" stroke-width="2.5"`).replace('BX', cx).replace('BY', cy)));
+  for (const a of arms) L.push(`<path d="${armPath(a)}" fill="none" stroke="${SK}" stroke-width="${at}" stroke-linecap="round" stroke-linejoin="round"/>`);
+  bic.forEach(([cx, cy]) => L.push(bx(`fill="${SK}"`).replace('BX', cx).replace('BY', cy)));
+  if (m > .3) bic.forEach(([cx, cy], i) => { const s = arms[i].s; L.push(`<path d="M${+cx + s * 4},${+cy + 6} q${s * 4},-3 ${s * 6},-8" fill="none" stroke="${SH}" stroke-width="2" stroke-linecap="round" opacity="${clamp((m - .3) * 3)}"/>`); });
+  // リストバンド
+  if (lv >= 6) for (const a of arms) {
+    const t = .62, x = a.el[0] + (a.fi[0] - a.el[0]) * t, y = a.el[1] + (a.fi[1] - a.el[1]) * t;
+    L.push(`<line x1="${x}" y1="${y - 5}" x2="${x + (a.fi[0] - a.el[0]) * .05}" y2="${y + 5}" stroke="#E2477F" stroke-width="${at + 4}" stroke-linecap="butt"/>`);
+  }
+  // 拳
+  for (const a of arms) L.push(`<circle cx="${a.fi[0]}" cy="${a.fi[1]}" r="${(at * .55 + 4).toFixed(1)}" fill="${SK}" stroke="${OL}" stroke-width="2.5"/>`);
+  // 首
+  const nw = 8 + 5 * m;
+  L.push(`<rect x="${100 - nw}" y="78" width="${nw * 2}" height="26" fill="${SK}" stroke="${OL}" stroke-width="2.5"/>`);
+  // 胴
+  L.push(`<path d="M${100 - sw + 8},98 Q${100 - sw},99 ${100 - sw},113 C${100 - sw + 2},135 ${100 - ww - belly},148 ${100 - ww},170 L${100 + ww},170 C${100 + ww + belly},148 ${100 + sw - 2},135 ${100 + sw},113 Q${100 + sw},99 ${100 + sw - 8},98 Z" fill="${SK}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`);
+  // ぽっこり
+  if (belly > 1) L.push(`<ellipse cx="100" cy="152" rx="${(6 + belly).toFixed(1)}" ry="${(4 + belly * .7).toFixed(1)}" fill="${SH}" opacity="${(.45 * (1 - m)).toFixed(2)}"/>`);
+  // 胸
+  const c = clamp((m - .08) / .4);
+  if (c > 0) for (const s of [-1, 1]) L.push(`<path d="M${100 + s * sw * .78},${118 - 2 * m} Q${100 + s * sw * .4},${129 + 5 * m} ${100 + s * 2},${123 + 2 * m}" fill="none" stroke="${SH}" stroke-width="2.5" stroke-linecap="round" opacity="${c.toFixed(2)}"/>`);
+  // 腹筋
+  const a6 = clamp((m - .3) / .4);
+  if (a6 > 0) {
+    L.push(`<line x1="100" y1="${128 + 2 * m}" x2="100" y2="164" stroke="${SH}" stroke-width="2.2" stroke-linecap="round" opacity="${a6.toFixed(2)}"/>`);
+    for (const y of [139, 149, 159]) for (const s of [-1, 1])
+      L.push(`<path d="M${100 + s * (8 + 4 * m)},${y - 1} Q${100 + s * 5},${y + 2} ${100 + s * 1.5},${y}" fill="none" stroke="${SH}" stroke-width="2.2" stroke-linecap="round" opacity="${(a6 * (y === 159 ? clamp((m - .5) * 3) : 1)).toFixed(2)}"/>`);
+  }
+  L.push(`<circle cx="100" cy="${a6 > .5 ? 166 : 157}" r="1.6" fill="${OL}"/>`);
+  // 短パン
+  L.push(`<path d="M${100 - ww - 3},166 L${100 + ww + 3},166 L${100 + ww + 5},190 L103,190 L100,180 L97,190 L${100 - ww - 5},190 Z" fill="#2D5BA8" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>`);
+  // ベルト
+  if (lv >= 15) {
+    L.push(`<rect x="${100 - ww - 6}" y="161" width="${(ww + 6) * 2}" height="11" rx="3" fill="#E0A100" stroke="${OL}" stroke-width="2.2"/>`);
+    L.push(`<rect x="86" y="155" width="28" height="22" rx="6" fill="#F6CF3C" stroke="${OL}" stroke-width="2.2"/>`);
+    L.push(`<path d="M100,159 l2.5,5 5.5,.6 -4,3.8 1.1,5.4 -5.1,-2.7 -5.1,2.7 1.1,-5.4 -4,-3.8 5.5,-.6Z" fill="#fff" opacity=".9"/>`);
+  }
+  // 頭
+  L.push(`<circle cx="100" cy="56" r="30" fill="${SK}" stroke="${OL}" stroke-width="2.5"/>`);
+  L.push(`<path d="M70,58 Q67,24 100,24 Q133,24 130,58 Q126,38 108,38 Q100,44 92,38 Q74,38 70,58Z" fill="#4B3426" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`);
+  if (lv >= 3) {
+    L.push(`<path d="M70.5,47 Q100,38 129.5,47 L130,55 Q100,46 70,55Z" fill="#E23B3B" stroke="${OL}" stroke-width="2"/>`);
+    L.push(`<path d="M128,50 l14,-6 -3,8 6,6 -15,-2Z" fill="#E23B3B" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`);
+    L.push(`<circle cx="100" cy="47" r="4" fill="#fff" stroke="${OL}" stroke-width="1.2"/>`);
+  }
+  const br = 2 + 6 * m; // 眉の角度
+  L.push(`<path d="M84,${58 - br * .2} l10,${br * .5}" stroke="${OL}" stroke-width="2.5" stroke-linecap="round"/><path d="M116,${58 - br * .2} l-10,${br * .5}" stroke="${OL}" stroke-width="2.5" stroke-linecap="round"/>`);
+  L.push(`<ellipse cx="89" cy="64" rx="3" ry="3.6" fill="${OL}"/><ellipse cx="111" cy="64" rx="3" ry="3.6" fill="${OL}"/>`);
+  L.push(`<circle cx="82" cy="72" r="4" fill="#F29A9A" opacity=".55"/><circle cx="118" cy="72" r="4" fill="#F29A9A" opacity=".55"/>`);
+  if (m < .45) L.push(`<path d="M93,73 Q100,${77 + 4 * m} 107,73" fill="none" stroke="${OL}" stroke-width="2.5" stroke-linecap="round"/>`);
+  else L.push(`<path d="M92,72 Q100,72 108,72 Q106,81 100,81 Q94,81 92,72Z" fill="#fff" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>`);
+  return L.join('');
+}
+
+/* ================= 種目 ================= */
+const TYPES = {
+  stretch: { label: 'ストレッチ', color: 'var(--blue)', soft: 'var(--blue-soft)' },
+  strength: { label: '筋トレ', color: 'var(--orange)', soft: 'var(--orange-soft)' },
+  core: { label: '腹筋', color: 'var(--pink)', soft: 'var(--pink-soft)' },
+};
+const EX = [
+  { id: 'knee', name: '膝抱え', type: 'stretch', dur: 30, tip: '仰向けで両膝を胸に引き寄せ、腰を床に押しつけるように背中を丸めます。肩の力を抜いて、呼吸は止めないで。',
+    pose: { h: [22, 76], p: [[30, 80, 72, 82], [72, 82, 62, 56, 84, 50], [38, 79, 62, 58]] } },
+  { id: 'psoas', name: '腸腰筋ストレッチ', type: 'stretch', dur: 30, sided: true, tip: '片膝立ちでお尻をキュッと締め、骨盤ごと前へスライド。腰は反らさず、後ろ脚の付け根が伸びるのを感じて。',
+    pose: { h: [76, 17], p: [[74, 26, 72, 58], [72, 58, 98, 60, 100, 88], [72, 58, 50, 88, 26, 88], [74, 32, 96, 56]] } },
+  { id: 'quad', name: '太もも前ストレッチ', type: 'stretch', dur: 30, sided: true, tip: '片足の甲を持ってかかとをお尻へ。膝は真下に向け、お腹に力を入れて腰が反らないように。',
+    pose: { h: [80, 14], p: [[80, 22, 80, 54], [80, 54, 80, 88], [80, 54, 84, 74, 68, 56], [80, 30, 70, 54], [80, 30, 100, 40]] } },
+  { id: 'catcow', name: 'キャット＆カウ', type: 'stretch', dur: 30, tip: '四つ這いで、息を吐きながら背中を丸め、吸いながらゆっくり戻します。反らす動きは小さめに。',
+    pose: { h: [30, 58], p: [[40, 88, 40, 60], [40, 60, 70, 44, 100, 60], [100, 60, 100, 88, 124, 88]] } },
+  { id: 'child', name: 'チャイルドポーズ', type: 'stretch', dur: 30, tip: 'お尻をかかとにつけたまま上体を前に倒し、腕を遠くへ。背中から腰がじんわり伸びるのを感じて。',
+    pose: { h: [40, 80], p: [[96, 76, 52, 80], [52, 80, 14, 86], [96, 76, 66, 86, 108, 88]] } },
+  { id: 'tilt', name: 'ペルビックティルト', type: 'strength', dur: 30, tip: '仰向けで膝を立て、お腹をへこませて腰と床のすき間をつぶすように骨盤を傾けます。ゆっくり繰り返して。',
+    pose: { h: [22, 79], p: [[30, 82, 78, 84], [78, 84, 98, 60, 116, 88], [34, 83, 66, 87]] } },
+  { id: 'bridge', name: 'グルートブリッジ', type: 'strength', dur: 40, tip: 'お尻を締めて持ち上げ、肩から膝が一直線になったら止めます。それ以上上げて腰を反らせないで。',
+    pose: { h: [22, 80], p: [[30, 84, 78, 62], [78, 62, 102, 58, 114, 88], [32, 85, 62, 87]] } },
+  { id: 'deadbug', name: 'デッドバグ', type: 'strength', dur: 40, tip: '仰向けで手脚を上げ、対角の手脚をゆっくり伸ばして交互に。腰が床から浮かない範囲で動かします。',
+    pose: { h: [22, 78], p: [[30, 82, 80, 82], [36, 82, 36, 48], [36, 82, 10, 66], [80, 82, 80, 56, 104, 56], [80, 82, 132, 70]] } },
+  { id: 'birddog', name: 'バードドッグ', type: 'strength', dur: 40, tip: '四つ這いで対角の手脚をまっすぐ伸ばし、交互に。脚を高く上げすぎず、背中は床と平行に保ちます。',
+    pose: { h: [34, 51], p: [[45, 88, 45, 58], [45, 58, 100, 60], [100, 60, 100, 88, 122, 88], [45, 58, 14, 50], [100, 60, 142, 54]] } },
+  { id: 'drawin', name: 'ドローイン', type: 'core', dur: 30, tip: '仰向けで膝を立て、息を吐きながらお腹をへこませてキープ。腰は床につけたまま、呼吸は止めずに。',
+    pose: { h: [22, 79], p: [[30, 82, 78, 84], [78, 84, 98, 60, 116, 88], [34, 82, 56, 74, 62, 80]] } },
+  { id: 'revcrunch', name: 'リバースクランチ', type: 'core', dur: 30, tip: '膝を曲げたまま下腹の力でお尻を少し浮かせ、膝を胸へ。反動を使わず、ゆっくり下ろします。',
+    pose: { h: [22, 79], p: [[30, 82, 74, 78], [74, 78, 68, 50, 92, 44], [34, 83, 66, 87]] } },
+  { id: 'crunch', name: 'クランチ', type: 'core', dur: 30, tip: 'おへそをのぞき込むように、肩甲骨が浮くところまで上体を丸めます。首ではなくお腹で起こして。',
+    pose: { h: [30, 64], p: [[38, 72, 84, 84], [84, 84, 104, 60, 120, 88], [40, 70, 32, 56]] } },
+  { id: 'heel', name: 'ヒールタッチ', type: 'core', dur: 30, tip: '肩を少し浮かせたまま、左右のかかとへ交互に手を伸ばします。腰は床から離さないで。',
+    pose: { h: [28, 70], p: [[36, 75, 84, 84], [84, 84, 102, 60, 114, 88], [40, 76, 100, 84]] } },
+  { id: 'plank', name: 'プランク', type: 'core', dur: 30, tip: '肘とつま先で支え、頭からかかとまで一直線に。お尻が下がって腰が反らないよう、お腹を締めて。',
+    pose: { h: [28, 62], p: [[38, 68, 96, 72, 142, 88], [38, 68, 40, 88, 62, 88]] } },
+];
+function poseSVG(ex) {
+  const col = TYPES[ex.type].color, { h, p } = ex.pose;
+  const lines = p.map(pts => `<polyline points="${pts.join(',')}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+  return `<svg viewBox="0 0 160 96"><line x1="4" y1="91" x2="156" y2="91" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>${lines}<circle cx="${h[0]}" cy="${h[1]}" r="7.5" fill="${col}"/></svg>`;
+}
+
+/* ================= 音・スリープ防止 ================= */
+let ac = null;
+function audioInit() {
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {}
+}
+function tone(freq, start, dur, vol = .25) {
+  if (!ac) return;
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + start;
+  o.type = 'sine'; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .02);
+}
+const sCount = () => tone(880, 0, .12);
+const sGo = () => { tone(988, 0, .14); tone(1319, .14, .32); };
+const sRest = () => { tone(784, 0, .14); tone(587, .14, .3); };
+
+let wakeLock = null;
+async function lockOn() { try { if ('wakeLock' in navigator) { wakeLock = await navigator.wakeLock.request('screen'); } } catch (e) {} }
+function lockOff() { try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null; }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S) { lockOn(); audioInit(); } });
+
+/* ================= セッション ================= */
+const $ = id => document.getElementById(id);
+const PREP = 5, REST = 10, SWITCH = 5;
+let S = null, timer = null;
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function nextEx() {
+  if (!S.bag.length) {
+    S.bag = shuffle(EX.slice());
+    if (S.last && S.bag[0].id === S.last.id) [S.bag[0], S.bag[1]] = [S.bag[1], S.bag[0]];
+  }
+  return S.bag.shift();
+}
+
+function startSession() {
+  audioInit(); lockOn();
+  const bag = shuffle(EX.slice());
+  const i = bag.findIndex(e => e.type === 'stretch');
+  bag.unshift(bag.splice(i, 1)[0]);
+  S = { bag, last: null, history: [], cur: null, phase: 'prep', side: null, dur: PREP, end: 0, left: PREP, paused: false,
+        cleared: 0, startPts: data.pts, t0: Date.now(), pausedMs: 0, pausedAt: 0, lastSec: null };
+  S.cur = nextEx();
+  show('train');
+  setPhase('prep', PREP);
+  clearInterval(timer); timer = setInterval(tick, 100);
+}
+function setPhase(ph, dur, side = null) {
+  S.phase = ph; S.dur = dur; S.side = side; S.left = dur; S.end = Date.now() + dur * 1000; S.lastSec = Math.ceil(dur);
+  if (S.paused) S.pausedAt = Date.now();
+  render();
+}
+function beginWork(ex) {
+  S.cur = ex; S.last = ex; S.history.push(ex);
+  setPhase('work', ex.dur, ex.sided ? 'R' : null); sGo();
+}
+function complete() {
+  S.cleared++; data.pts++;
+  const k = dkey(new Date()); data.days[k] = (data.days[k] || 0) + 1; save();
+  toRest();
+}
+function toRest() { S.cur = nextEx(); setPhase('rest', REST); sRest(); }
+function advance() {
+  switch (S.phase) {
+    case 'prep': beginWork(S.cur); break;
+    case 'rest': beginWork(S.cur); break;
+    case 'work':
+      if (S.cur.sided && S.side === 'R') { setPhase('switch', SWITCH, 'L'); sRest(); }
+      else complete();
+      break;
+    case 'switch': setPhase('work', S.cur.dur, 'L'); sGo(); break;
+  }
+}
+function tick() {
+  if (!S) return;
+  const now = Date.now();
+  if (!S.paused) {
+    S.left = Math.max(0, (S.end - now) / 1000);
+    const sec = Math.ceil(S.left);
+    if (sec !== S.lastSec) { S.lastSec = sec; if (sec >= 1 && sec <= 3) sCount(); }
+    if (S.left <= 0) { advance(); return; }
+  }
+  renderTime();
+}
+function togglePause() {
+  if (!S) return; audioInit();
+  if (S.paused) { const d = Date.now() - S.pausedAt; S.end += d; S.pausedMs += d; S.paused = false; }
+  else { S.paused = true; S.pausedAt = Date.now(); }
+  render();
+}
+function unpauseSilently() { if (S.paused) togglePause(); }
+function goNext() {
+  if (!S) return; audioInit(); unpauseSilently();
+  if (S.phase === 'work' || S.phase === 'switch') toRest();   // スキップ：0pt
+  else beginWork(S.cur);                                       // 準備・休憩を飛ばして開始
+}
+function goPrev() {
+  if (!S) return; audioInit(); unpauseSilently();
+  if (S.phase === 'work' || S.phase === 'switch') beginWork(S.history.pop() || S.cur);   // この種目を最初から
+  else if (S.phase === 'rest' && S.history.length) {
+    S.bag.unshift(S.cur);                                      // 予定していた次の種目は後回しに
+    const prev = S.history.pop(); beginWork(prev);
+  }
+}
+function quit() {
+  if (!S) return;
+  clearInterval(timer); lockOff();
+  const s = S; S = null;
+  showResult(s);
+}
+
+/* ================= 描画 ================= */
+const CIRC = 2 * Math.PI * 44;
+function render() {
+  if (!S) return;
+  const ex = S.cur, T = TYPES[ex.type];
+  const phaseTxt = { prep: '準備', rest: '休憩 ・ 次はこれ', switch: '反対側へ', work: '' }[S.phase];
+  $('tPhase').textContent = phaseTxt;
+  $('tPhase').style.color = S.phase === 'work' ? T.color : 'var(--sub)';
+  $('tType').textContent = T.label; $('tType').style.background = T.soft; $('tType').style.color = T.color;
+  $('tName').textContent = ex.name;
+  $('tTip').textContent = ex.tip;
+  $('tPose').innerHTML = poseSVG(ex);
+  $('tArc').style.stroke = S.phase === 'work' ? T.color : 'var(--sub)';
+  const side = $('tSide');
+  if (S.side) {
+    const lbl = S.phase === 'switch' ? '次は 左' : (S.side === 'R' ? '右' : '左');
+    side.innerHTML = `<span class="side" style="background:${S.phase === 'work' ? T.color : 'var(--sub)'}">${lbl}</span>`;
+  } else if (S.phase === 'rest' && ex.sided) side.innerHTML = `<span class="side" style="background:var(--sub)">左右あり</span>`;
+  else side.textContent = S.phase === 'work' ? '秒' : '';
+  $('btnPause').textContent = S.paused ? '再開' : '一時停止';
+  $('train').classList.toggle('paused', S.paused);
+  $('tCleared').textContent = S.cleared;
+  renderTime();
+}
+function renderTime() {
+  if (!S) return;
+  $('tNum').textContent = Math.ceil(S.left);
+  $('tArc').style.strokeDashoffset = (CIRC * (1 - S.left / S.dur)).toFixed(2);
+  const ms = (S.paused ? S.pausedAt : Date.now()) - S.t0 - S.pausedMs, sec = Math.max(0, Math.floor(ms / 1000));
+  $('tElapsed').textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+}
+function renderChar(svgId, lvId, titleId, barId, p) {
+  $(svgId).innerHTML = charSVG(p);
+  const lv = level(p);
+  $(lvId).textContent = 'Lv ' + lv;
+  $(titleId).textContent = titleOf(lv);
+  $(barId).style.width = ((p % 12) / 12 * 100) + '%';
+}
+function renderHome() {
+  renderChar('hChar', 'hLv', 'hTitle', 'hBar', data.pts);
+  $('hBarLbl').textContent = `次のレベルまで あと ${12 - data.pts % 12} 種目`;
+  $('sToday').textContent = data.days[dkey(new Date())] || 0;
+  $('sStreak').textContent = streak();
+  $('sTotal').textContent = data.pts;
+}
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
+
+function showResult(s) {
+  const from = s.startPts, to = data.pts, gain = to - from;
+  show('result');
+  $('rGain').textContent = 0;
+  const min = Math.floor((Date.now() - s.t0 - s.pausedMs - (s.paused ? Date.now() - s.pausedAt : 0)) / 60000);
+  $('rSum').textContent = gain ? `${gain}種目クリア ・ ${min}分` : 'こなした種目はありません（最後まで終えると1pt）';
+  $('rLvUp').classList.remove('on'); $('rUnlock').textContent = '';
+  $('rBar').style.transition = 'none';
+  renderChar('rChar', 'rLv', 'rTitle', 'rBar', from);
+  const ch = $('rChar'); ch.classList.remove('grow');
+  if (!gain) return;
+  const D = Math.min(2200, 700 + gain * 220), t0 = performance.now();
+  const step = now => {
+    const k = clamp((now - t0) / D), e = 1 - Math.pow(1 - k, 3), p = from + (to - from) * e;
+    $('rGain').textContent = Math.round(gain * e);
+    ch.innerHTML = charSVG(p);
+    const pi = Math.floor(p);
+    $('rLv').textContent = 'Lv ' + level(pi); $('rTitle').textContent = titleOf(level(pi));
+    $('rBar').style.width = ((p % 12) / 12 * 100) + '%';
+    if (k < 1) requestAnimationFrame(step);
+    else {
+      renderChar('rChar', 'rLv', 'rTitle', 'rBar', to);
+      void ch.offsetWidth; ch.classList.add('grow');
+      const l0 = level(from), l1 = level(to);
+      if (l1 > l0) {
+        $('rLvUp').textContent = `LEVEL UP!  Lv ${l0} → ${l1}`; $('rLvUp').classList.add('on');
+        const msgs = [];
+        if (titleOf(l1) !== titleOf(l0)) msgs.push(`称号「${titleOf(l1)}」`);
+        GEAR.forEach(([lv, n]) => { if (l0 < lv && l1 >= lv) msgs.push(`${n}`); });
+        if (msgs.length) $('rUnlock').textContent = msgs.join(' ・ ') + ' を手に入れた！';
+        audioInit(); tone(784, 0, .12); tone(988, .12, .12); tone(1175, .24, .12); tone(1568, .36, .4);
+      }
+    }
+  };
+  requestAnimationFrame(step);
+}
+
+$('btnStart').onclick = startSession;
+$('btnPause').onclick = togglePause;
+$('btnNext').onclick = goNext;
+$('btnPrev').onclick = goPrev;
+$('btnQuit').onclick = quit;
+$('btnClose').onclick = () => { renderHome(); show('home'); };
+$('btnCont').onclick = startSession;
+renderHome();
+</script>
+</body>
+</html>

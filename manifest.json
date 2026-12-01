@@ -1,0 +1,9 @@
+{
+  "name": "日々向々",
+  "short_name": "日々向々",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF7EE",
+  "theme_color": "#F07F1E",
+  "icons": [{ "src": "icon.png", "sizes": "180x180", "type": "image/png" }]
+}
